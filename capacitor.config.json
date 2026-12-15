@@ -1,0 +1,13 @@
+{
+  "appId": "com.masgon.wifibilling",
+  "appName": "Wifi Billing",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "backgroundColor": "#F4F4F5"
+  }
+}

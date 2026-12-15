@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wifi Billing — Riwayat</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="riwayat">
+
+<div class="topbar">
+  <div>
+    <h1>Riwayat Pembayaran</h1>
+    <div class="sub" id="countLabel">0 transaksi ditemukan</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <form id="filterForm" class="field" style="margin-bottom:10px;">
+    <input class="search-input" type="text" name="q" id="searchInput" placeholder="Cari nama atau No. Nota...">
+    <div class="filter-row" style="margin-bottom:0;">
+      <select name="period" id="periodFilter">
+        <option value="">Semua Periode</option>
+      </select>
+      <select name="method" id="methodFilter">
+        <option value="">Semua Metode</option>
+        <option value="Tunai">Tunai</option>
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="QRIS">QRIS</option>
+        <option value="E-Wallet">E-Wallet</option>
+      </select>
+      <button type="submit" class="pill">Cari</button>
+    </div>
+  </form>
+
+  <div class="summary-card paid" style="margin-bottom:14px;">
+    <div class="label">Total Pemasukan (Hasil Filter)</div>
+    <div class="value mono" id="totalFiltered">Rp0</div>
+  </div>
+
+  <div id="paymentList"></div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="icon">&#128220;</div>
+    <p>Belum ada riwayat transaksi untuk filter ini.</p>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="ic">&#128179;</span>Kasir</a>
+  <a href="riwayat.html" class="active"><span class="ic">&#128220;</span>Riwayat</a>
+  <a href="pengaturan.html"><span class="ic">&#9881;</span>Paket &amp; Usaha</a>
+</nav>
+
+<!-- Receipt Modal (reused) -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal-sheet">
+    <h2 class="modal-title">Struk Pembayaran</h2>
+    <div class="receipt-wrap" id="printArea">
+      <canvas id="receiptCanvas" class="receipt" width="320" height="400"></canvas>
+    </div>
+    <div class="receipt-actions">
+      <button class="btn primary" id="downloadReceiptBtn" style="width:100%;">Download Gambar Struk (.PNG)</button>
+      <button class="btn" id="shareReceiptBtn" style="width:100%;">Bagikan Struk</button>
+      <button class="btn" id="waReceiptBtn" style="width:100%;">Kirim Teks ke WhatsApp</button>
+      <button class="btn" id="printReceiptBtn" style="width:100%;">Print / Simpan PDF</button>
+      <button class="btn" style="width:100%;" onclick="closeModal('receiptModal')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/billing_engine.js"></script>
+<script src="js/db.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

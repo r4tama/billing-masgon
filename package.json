@@ -1,0 +1,22 @@
+{
+  "name": "wifi-billing",
+  "version": "1.0.0",
+  "description": "Wifi Billing — aplikasi kasir RT/RW Net offline (Capacitor 8 + SQLite native)",
+  "private": true,
+  "main": "www/index.html",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node --check www/js/db.js && node --check www/js/billing_engine.js && node --check www/assets/js/app.js && npm test",
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor-community/sqlite": "^8.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0"
+  }
+}

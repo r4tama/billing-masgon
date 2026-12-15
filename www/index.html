@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wifi Billing — Kasir</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="index">
+
+<div class="topbar">
+  <div>
+    <h1 id="ispName">Wifi Billing</h1>
+    <div class="sub" id="monthLabel">Bulan berjalan</div>
+  </div>
+  <button class="btn-add" onclick="openCustomerModal('create')">+ Pelanggan</button>
+</div>
+
+<div class="page">
+
+  <div class="summary-grid">
+    <div class="summary-card paid">
+      <div class="label">Terkumpul Bulan Ini</div>
+      <div class="value mono" id="collectedTotal">Rp0</div>
+      <div class="count" id="collectedCount">0 pelanggan lunas</div>
+    </div>
+    <div class="summary-card unpaid">
+      <div class="label">Belum Terbayar</div>
+      <div class="value mono" id="unpaidTotal">Rp0</div>
+      <div class="count" id="unpaidCount">0 pelanggan belum bayar</div>
+    </div>
+  </div>
+
+  <div id="filterArea" style="display:none;">
+    <input id="searchInput" class="search-input" type="text" placeholder="Cari nama, alamat, atau No. WA...">
+    <div class="filter-row">
+      <select id="packageFilter">
+        <option value="">Semua Paket</option>
+      </select>
+      <button class="pill active status-pill" data-status="semua">Semua</button>
+      <button class="pill status-pill" data-status="belum">Belum Bayar</button>
+      <button class="pill status-pill" data-status="tunggak">Tunggak 2+ Bln</button>
+      <button class="pill status-pill" data-status="lunas">Lunas</button>
+    </div>
+  </div>
+
+  <div id="customerList"></div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="icon">&#128246;</div>
+    <p>Belum ada pelanggan terdaftar.</p>
+    <button class="btn-add" onclick="openCustomerModal('create')">+ Tambah Pelanggan Pertama</button>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="active"><span class="ic">&#128179;</span>Kasir</a>
+  <a href="riwayat.html"><span class="ic">&#128220;</span>Riwayat</a>
+  <a href="pengaturan.html"><span class="ic">&#9881;</span>Paket &amp; Usaha</a>
+</nav>
+
+<!-- Customer Add/Edit Modal -->
+<div class="modal-overlay" id="customerModal">
+  <div class="modal-sheet">
+    <h2 class="modal-title" id="customerModalTitle">Tambah Pelanggan</h2>
+    <form id="customerForm">
+      <input type="hidden" id="cf_action" name="action" value="create">
+      <input type="hidden" id="cf_id" name="id" value="">
+      <div class="field">
+        <label>Nama Lengkap Pelanggan</label>
+        <input id="cf_name" name="name" type="text" required>
+      </div>
+      <div class="field">
+        <label>Nomor WhatsApp</label>
+        <input id="cf_phone" name="phone" type="text" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label>Alamat / Blok / Patokan Rumah</label>
+        <input id="cf_address" name="address" type="text" required>
+      </div>
+      <div class="field">
+        <label>Paket WiFi</label>
+        <select id="cf_package_id" name="package_id" required>
+          <option value="">Pilih Paket</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tanggal Jatuh Tempo (1–31)</label>
+        <input id="cf_due_day" name="due_day" type="number" min="1" max="31" value="10" required>
+      </div>
+      <div class="field">
+        <label>Status Bulan Ini</label>
+        <select id="cf_payment_status" name="payment_status">
+          <option value="Belum Bayar">Belum Bayar</option>
+          <option value="Lunas">Lunas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><input id="cf_is_active" type="checkbox" checked style="width:auto;display:inline-block;margin-right:6px;"> Pelanggan Aktif</label>
+      </div>
+      <button type="submit" class="btn primary" style="width:100%;">Simpan Pelanggan</button>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Confirmation Modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-sheet">
+    <h2 class="modal-title">Konfirmasi Pembayaran</h2>
+    <div class="field">
+      <div class="card-name" id="payCustomerName"></div>
+      <div class="card-sub" id="payCustomerAddr"></div>
+      <div class="card-sub mono" id="payPackageInfo"></div>
+    </div>
+    <form id="payForm">
+      <input type="hidden" id="pay_customer_id" name="customer_id" value="">
+      <div class="field">
+        <label>Metode Pembayaran</label>
+        <select id="pay_payment_method" name="payment_method">
+          <option value="Tunai">Tunai</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="QRIS">QRIS</option>
+          <option value="E-Wallet">E-Wallet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Biaya Tambahan (Opsional)</label>
+        <input id="pay_extra_amount" name="extra_amount" type="number" min="0" value="0">
+      </div>
+      <div class="totalbox">
+        <span class="lbl">Total Tagihan</span>
+        <span class="val mono" id="payTotalDisplay">Rp0</span>
+      </div>
+      <div id="payCashPanel" class="field">
+        <label>Uang Diterima</label>
+        <input id="pay_cash_received" name="cash_received" type="number" min="0" value="0">
+        <div class="quickcash">
+          <button type="button" data-cash="exact">Uang Pas</button>
+          <button type="button" data-cash="150000">150rb</button>
+          <button type="button" data-cash="200000">200rb</button>
+        </div>
+        <div class="changebox mono" id="payChangeDisplay">Kembalian: Rp0</div>
+      </div>
+      <div class="field">
+        <label>Catatan Kasir (Opsional)</label>
+        <input name="note" type="text">
+      </div>
+      <button type="submit" class="btn primary" style="width:100%;">Konfirmasi Lunas &amp; Buat Struk</button>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal-sheet">
+    <h2 class="modal-title">Struk Pembayaran</h2>
+    <div class="receipt-wrap" id="printArea">
+      <canvas id="receiptCanvas" class="receipt" width="320" height="400"></canvas>
+    </div>
+    <div class="receipt-actions">
+      <button class="btn primary" id="downloadReceiptBtn" style="width:100%;">Download Gambar Struk (.PNG)</button>
+      <button class="btn" id="shareReceiptBtn" style="width:100%;">Bagikan Struk</button>
+      <button class="btn" id="waReceiptBtn" style="width:100%;">Kirim Teks ke WhatsApp</button>
+      <button class="btn" id="printReceiptBtn" style="width:100%;">Print / Simpan PDF</button>
+      <button class="btn" style="width:100%;" onclick="closeModal('receiptModal'); initIndex();">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/billing_engine.js"></script>
+<script src="js/db.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

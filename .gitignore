@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+www/build/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+
+# IDE / editor
+.idea/
+.vscode/
+
+# Agent workspace state
+.claude/
+.hermes/
+.agents/
+.superpowers/
+skills-lock.json
+
+# Secrets & env
+.env
+.env.*
+
+# OS & logs
+.DS_Store
+*.log

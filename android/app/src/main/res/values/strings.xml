@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Wifi Billing</string>
+    <string name="title_activity_main">Wifi Billing</string>
+    <string name="package_name">com.masgon.wifibilling</string>
+    <string name="custom_url_scheme">com.masgon.wifibilling</string>
+</resources>
